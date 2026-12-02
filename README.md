@@ -6,7 +6,8 @@ MathPad is a tablet first web notebook for working through university math probl
 
 - Stylus canvas built with `perfect-freehand`, Pointer Events, and pressure aware strokes.
 - AI assisted work checking and hint generation through server routes.
-- Optional handwriting OCR service and a web route that connects to it.
+- OCR through configured Claude or Gemini providers or a Python Pix2Text sidecar.
+- A SymPy post-check that can recognize algebraically equivalent final answers after AI grading.
 - Notebook and page views with authentication and storage integration.
 - A labeled evaluation harness for checking feedback behavior.
 
@@ -14,7 +15,7 @@ The project also includes practice, exam, and dashboard routes.
 
 ## Tech stack
 
-Next.js 15, React 19, TypeScript, Tailwind CSS, `perfect-freehand`, a Python Pix2Text OCR sidecar, and Supabase for authentication and notebook data. The app also includes model provider integrations for AI feedback.
+Next.js 15, React 19, TypeScript, Tailwind CSS, `perfect-freehand`, configured Claude or Gemini OCR providers, a Python Pix2Text sidecar, and Supabase for authentication and notebook data. The app also includes model provider integrations for AI feedback.
 
 ## Architecture
 
@@ -28,7 +29,6 @@ flowchart LR
   C --> G[Feedback and progressive hints]
 ```
 
-The OCR sidecar and Supabase backed notebooks have separate configuration paths.
+The OCR route selects a configured provider, while Supabase supports authenticated notebooks and pages.
 
 Public showcase repository. Source code is maintained privately.
-
